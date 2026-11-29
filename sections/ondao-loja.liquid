@@ -140,7 +140,7 @@
           {%- assign kp = 'ondao.loja.p' | append: i -%}
           <p class="lj-uso-txt" role="tabpanel" id="lj-uso-p-{{ i }}" aria-labelledby="lj-uso-tab-{{ i }}"{% if i != 1 %} hidden{% endif %}>{{ kp | t }}</p>
           {%- endfor -%}
-          <div class="lj-uso-video"><img src="{{ 'ondao-r-como-usar.jpg' | file_img_url: '720x' }}" width="720" height="1280" alt="{{ 'ondao.loja.video_como' | t }}" loading="lazy"></div>
+          <div class="lj-uso-video"><video class="lj-video" src="{{ 'ondao-04-como-usar.mp4' | asset_url }}" poster="{{ 'ondao-04-como-usar.jpg' | asset_url }}" muted loop playsinline preload="none" aria-label="{{ 'ondao.loja.video_como' | t }}"></video></div>
         </div>
         <ul class="lj-confianca">
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg><span>{{ 'ondao.loja.conf_portes_html' | t: v: portes_txt, g: gratis }}</span></li>
