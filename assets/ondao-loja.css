@@ -366,7 +366,7 @@
 .lj-uso-circ button:focus-visible{outline:2px solid var(--verde);outline-offset:4px;border-radius:12px}
 .lj-uso-txt{margin:14px 0 0;font-size:.92rem;line-height:1.5;color:var(--tinta);min-height:3em}
 .lj-uso-video{margin-top:14px}
-.lj-uso-video video{display:block;width:100%;max-width:300px;margin:0 auto;aspect-ratio:9/16;object-fit:cover;border-radius:16px;background:var(--areia)}
+.lj-uso-video video,.lj-uso-video img{display:block;width:100%;max-width:300px;margin:0 auto;aspect-ratio:9/16;object-fit:cover;border-radius:16px;background:var(--areia)}
 
 /* Slides desenhados da galeria (fórmula, comparação, ficha) */
 .lj-gc{aspect-ratio:4/5;overflow:hidden;position:relative;color:var(--tinta);background:var(--creme)}

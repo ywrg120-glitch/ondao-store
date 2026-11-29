@@ -2,7 +2,7 @@
 {%- case tipo -%}
 {%- when 'formula' -%}
 <div class="lj-slide lj-gc lj-gc-formula"><div class="lj-gc-in">
-  <img class="lj-gc-foto" src="{{ 'galeria-tubo-ingredientes.jpg' | asset_img_url: '700x' }}" width="700" height="875" alt="" loading="lazy">
+  <img class="lj-gc-foto" src="{{ 'ondao-r-tubo-ingredientes.jpg' | file_img_url: '700x' }}" width="700" height="875" alt="" loading="lazy">
   <div class="lj-gc-corpo">
     <p class="lj-gc-tit">{{ 'ondao.loja.c_form_t' | t }}</p>
     <p class="lj-gc-sub">{{ 'ondao.loja.c_form_s' | t }}</p>
@@ -31,7 +31,7 @@
     </div>
     <div class="lj-comp-ondao">
       <p class="lj-comp-rot">ondão</p>
-      <img src="{{ 'ondao-02-galeria-1.jpg' | asset_img_url: '500x' }}" width="500" height="625" alt="" loading="lazy">
+      <img src="{{ 'ondao-r-galeria-1.jpg' | file_img_url: '500x' }}" width="500" height="625" alt="" loading="lazy">
       <p class="lj-comp-um">{{ 'ondao.loja.c_comp_um' | t }}</p>
     </div>
   </div>
@@ -56,7 +56,7 @@
   <ol class="lj-gc-passos">
     {%- for i in (1..3) -%}
     {%- assign kt = 'ondao.loja.p' | append: i | append: 't' -%}{%- assign kp = 'ondao.loja.p' | append: i -%}
-    <li><img src="{{ 'ondao-04-passo-' | append: i | append: '.jpg' | asset_img_url: '300x' }}" width="300" height="375" alt="" loading="lazy"><span><b><i>{{ i }}</i>{{ kt | t }}</b><small>{{ kp | t }}</small></span></li>
+    <li><img src="{% if i < 3 %}{{ 'ondao-r-passo-' | append: i | append: '.jpg' | file_img_url: '300x' }}{% else %}{{ 'ondao-04-passo-3.jpg' | asset_img_url: '300x' }}{% endif %}" width="300" height="375" alt="" loading="lazy"><span><b><i>{{ i }}</i>{{ kt | t }}</b><small>{{ kp | t }}</small></span></li>
     {%- endfor -%}
   </ol>
   <p class="lj-gc-quando">{{ 'ondao.loja.c_uso_quando_html' | t }}</p>

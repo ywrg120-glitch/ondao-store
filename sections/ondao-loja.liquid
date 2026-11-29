@@ -54,10 +54,10 @@
     <div class="lj-wrap lj-prod-grid">
       <div class="lj-galeria">
         <div class="lj-slides" id="lj-slides" tabindex="0" aria-label="{{ 'ondao.loja.fotos' | t }}">
-          <div class="lj-slide"><img src="{{ 'ondao-02-galeria-1.jpg' | asset_img_url: '1080x' }}" srcset="{{ 'ondao-02-galeria-1.jpg' | asset_img_url: '540x' }} 540w, {{ 'ondao-02-galeria-1.jpg' | asset_img_url: '810x' }} 810w, {{ 'ondao-02-galeria-1.jpg' | asset_img_url: '1080x' }} 1080w" sizes="(min-width: 900px) 580px, 100vw" width="1080" height="1350" alt="{{ 'ondao.loja.alt.g1' | t }}"></div>
-          <div class="lj-slide"><img src="{{ 'ondao-02-galeria-2.jpg' | asset_img_url: '1080x' }}" srcset="{{ 'ondao-02-galeria-2.jpg' | asset_img_url: '540x' }} 540w, {{ 'ondao-02-galeria-2.jpg' | asset_img_url: '810x' }} 810w, {{ 'ondao-02-galeria-2.jpg' | asset_img_url: '1080x' }} 1080w" sizes="(min-width: 900px) 580px, 100vw" width="1080" height="1350" alt="{{ 'ondao.loja.alt.g2' | t }}" loading="lazy">{%- render 'ondao-notas', n: 2 -%}</div>
+          <div class="lj-slide"><img src="{{ 'ondao-r-galeria-1.jpg' | file_img_url: '1080x' }}" srcset="{{ 'ondao-r-galeria-1.jpg' | file_img_url: '540x' }} 540w, {{ 'ondao-r-galeria-1.jpg' | file_img_url: '810x' }} 810w, {{ 'ondao-r-galeria-1.jpg' | file_img_url: '1080x' }} 1080w" sizes="(min-width: 900px) 580px, 100vw" width="1080" height="1350" alt="{{ 'ondao.loja.alt.g1' | t }}"></div>
+          <div class="lj-slide"><img src="{{ 'ondao-r-galeria-2.jpg' | file_img_url: '1080x' }}" srcset="{{ 'ondao-r-galeria-2.jpg' | file_img_url: '540x' }} 540w, {{ 'ondao-r-galeria-2.jpg' | file_img_url: '810x' }} 810w, {{ 'ondao-r-galeria-2.jpg' | file_img_url: '1080x' }} 1080w" sizes="(min-width: 900px) 580px, 100vw" width="1080" height="1350" alt="{{ 'ondao.loja.alt.g2' | t }}" loading="lazy">{%- render 'ondao-notas', n: 2 -%}</div>
           {%- render 'ondao-slide-cartao', tipo: 'formula' -%}
-          <div class="lj-slide"><img src="{{ 'ondao-02-galeria-3.jpg' | asset_img_url: '1080x' }}" srcset="{{ 'ondao-02-galeria-3.jpg' | asset_img_url: '540x' }} 540w, {{ 'ondao-02-galeria-3.jpg' | asset_img_url: '810x' }} 810w, {{ 'ondao-02-galeria-3.jpg' | asset_img_url: '1080x' }} 1080w" sizes="(min-width: 900px) 580px, 100vw" width="1080" height="1350" alt="{{ 'ondao.loja.alt.g3' | t }}" loading="lazy">{%- render 'ondao-pilulas' -%}</div>
+          <div class="lj-slide"><img src="{{ 'ondao-r-galeria-3.jpg' | file_img_url: '1080x' }}" srcset="{{ 'ondao-r-galeria-3.jpg' | file_img_url: '540x' }} 540w, {{ 'ondao-r-galeria-3.jpg' | file_img_url: '810x' }} 810w, {{ 'ondao-r-galeria-3.jpg' | file_img_url: '1080x' }} 1080w" sizes="(min-width: 900px) 580px, 100vw" width="1080" height="1350" alt="{{ 'ondao.loja.alt.g3' | t }}" loading="lazy">{%- render 'ondao-pilulas' -%}</div>
           {%- render 'ondao-slide-cartao', tipo: 'uso' -%}
           {%- render 'ondao-slide-cartao', tipo: 'comparacao' -%}
           <div class="lj-slide"><img src="{{ 'ondao-02-galeria-4.jpg' | asset_img_url: '1080x' }}" srcset="{{ 'ondao-02-galeria-4.jpg' | asset_img_url: '540x' }} 540w, {{ 'ondao-02-galeria-4.jpg' | asset_img_url: '810x' }} 810w, {{ 'ondao-02-galeria-4.jpg' | asset_img_url: '1080x' }} 1080w" sizes="(min-width: 900px) 580px, 100vw" width="1080" height="1350" alt="{{ 'ondao.loja.alt.g4' | t }}" loading="lazy">{%- render 'ondao-notas', n: 4 -%}</div>
@@ -131,7 +131,7 @@
             {%- for i in (1..3) -%}
             {%- assign kt = 'ondao.loja.p' | append: i | append: 't' -%}
             <button type="button" role="tab" id="lj-uso-tab-{{ i }}" aria-controls="lj-uso-p-{{ i }}" aria-selected="{% if i == 1 %}true{% else %}false{% endif %}" data-uso-i="{{ i }}">
-              <span class="lj-uso-anel"><img src="{{ 'ondao-04-passo-' | append: i | append: '.jpg' | asset_img_url: '200x' }}" width="64" height="64" alt="" loading="lazy"><i>{{ i }}</i></span>
+              <span class="lj-uso-anel"><img src="{% if i < 3 %}{{ 'ondao-r-passo-' | append: i | append: '.jpg' | file_img_url: '200x' }}{% else %}{{ 'ondao-04-passo-3.jpg' | asset_img_url: '200x' }}{% endif %}" width="64" height="64" alt="" loading="lazy"><i>{{ i }}</i></span>
               <small>{{ kt | t }}</small>
             </button>
             {%- endfor -%}
@@ -140,7 +140,7 @@
           {%- assign kp = 'ondao.loja.p' | append: i -%}
           <p class="lj-uso-txt" role="tabpanel" id="lj-uso-p-{{ i }}" aria-labelledby="lj-uso-tab-{{ i }}"{% if i != 1 %} hidden{% endif %}>{{ kp | t }}</p>
           {%- endfor -%}
-          <div class="lj-uso-video"><video class="lj-video" src="{{ 'ondao-04-como-usar.mp4' | asset_url }}" poster="{{ 'ondao-04-como-usar.jpg' | asset_url }}" muted loop playsinline preload="none" aria-label="{{ 'ondao.loja.video_como' | t }}"></video></div>
+          <div class="lj-uso-video"><img src="{{ 'ondao-r-como-usar.jpg' | file_img_url: '720x' }}" width="720" height="1280" alt="{{ 'ondao.loja.video_como' | t }}" loading="lazy"></div>
         </div>
         <ul class="lj-confianca">
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg><span>{{ 'ondao.loja.conf_portes_html' | t: v: portes_txt, g: gratis }}</span></li>
@@ -170,8 +170,8 @@
         <div class="lj-ad-pontos" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
       </div>
       <div class="lj-ad-comp" style="--p:50%">
-        <img class="lj-ad-depois" src="{{ 'ondao-10-depois.jpg' | asset_img_url: '900x' }}" srcset="{{ 'ondao-10-depois.jpg' | asset_img_url: '600x' }} 600w, {{ 'ondao-10-depois.jpg' | asset_img_url: '900x' }} 900w" sizes="(min-width: 900px) 470px, 90vw" width="900" height="1125" alt="{{ 'ondao.loja.ad_depois' | t }}" loading="lazy">
-        <img class="lj-ad-antes" src="{{ 'ondao-10-antes.jpg' | asset_img_url: '900x' }}" srcset="{{ 'ondao-10-antes.jpg' | asset_img_url: '600x' }} 600w, {{ 'ondao-10-antes.jpg' | asset_img_url: '900x' }} 900w" sizes="(min-width: 900px) 470px, 90vw" width="900" height="1125" alt="{{ 'ondao.loja.ad_antes' | t }}" loading="lazy">
+        <img class="lj-ad-depois" src="{{ 'ondao-r-depois.jpg' | file_img_url: '900x' }}" srcset="{{ 'ondao-r-depois.jpg' | file_img_url: '600x' }} 600w, {{ 'ondao-r-depois.jpg' | file_img_url: '900x' }} 900w" sizes="(min-width: 900px) 470px, 90vw" width="900" height="1125" alt="{{ 'ondao.loja.ad_depois' | t }}" loading="lazy">
+        <img class="lj-ad-antes" src="{{ 'ondao-r-antes.jpg' | file_img_url: '900x' }}" srcset="{{ 'ondao-r-antes.jpg' | file_img_url: '600x' }} 600w, {{ 'ondao-r-antes.jpg' | file_img_url: '900x' }} 900w" sizes="(min-width: 900px) 470px, 90vw" width="900" height="1125" alt="{{ 'ondao.loja.ad_antes' | t }}" loading="lazy">
         <span class="lj-ad-linha" aria-hidden="true"><b><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M3 12h18"/></svg></b></span>
         <input class="lj-ad-range" type="range" min="0" max="100" value="50" aria-label="{{ 'ondao.loja.ad_range' | t }}">
       </div>
@@ -496,7 +496,7 @@
   "@context": "https://schema.org",
   "@type": "Product",
   "name": {{ p.title | json }},
-  "image": [{{ 'ondao-02-galeria-1.jpg' | asset_url | prepend: 'https:' | json }}],
+  "image": [{{ 'ondao-r-galeria-1.jpg' | file_url | prepend: 'https:' | json }}],
   "description": {{ 'ondao.loja.schema_desc' | t | json }},
   "brand": {"@type": "Brand", "name": "ondão"},
   {%- if v.sku != blank %}"sku": {{ v.sku | json }},{% endif %}
