@@ -1,0 +1,30 @@
+{%- comment -%}
+  Notas editoriais sobre as fotos do produto: título + linha fina até ao cabelo.
+  Uso: render 'ondao-notas', n: 2. As linhas são desenhadas por JS (ondao-loja), a partir da ponta do título até ao alvo.
+  Cada nota: x,y (posição do texto, %), lado (esq|dir), tx,ty (alvo, %).
+{%- endcomment -%}
+{%- case n -%}
+  {%- when 2 -%}
+    {%- assign tag = '' -%}
+    {%- assign ks = 'crosta,cacay' | split: ',' -%}
+    {%- assign ps = '4:5:esq:50:14|4:15:esq:29:29' | split: '|' -%}
+  {%- when 4 -%}
+    {%- assign tag = '' -%}
+    {%- assign ks = 'volume,leve' | split: ',' -%}
+    {%- assign ps = '4:7:esq:52:17|4:73:esq:16:52' | split: '|' -%}
+  {%- when 5 -%}
+    {%- assign tag = '' -%}
+    {%- assign ks = 'molhado,frizz' | split: ',' -%}
+    {%- assign ps = '4:6:esq:46:23|4:15:esq:32:30' | split: '|' -%}
+{%- endcase -%}
+{%- if ks -%}
+<div class="lj-notas">
+  <svg class="lj-notas-linhas" aria-hidden="true" focusable="false"></svg>
+  {%- if tag != blank -%}<span class="lj-notas-tag">{{ tag }}</span>{%- endif -%}
+  {%- for k in ks -%}
+    {%- assign p = ps[forloop.index0] | split: ':' -%}
+    {%- assign kt = 'ondao.loja.nota_' | append: k | append: '_t' -%}{%- assign kd = 'ondao.loja.nota_' | append: k | append: '_d' -%}
+    <p class="lj-anot lj-anot-{{ p[2] }}" style="--x:{{ p[0] }}%;--y:{{ p[1] }}%" data-tx="{{ p[3] }}" data-ty="{{ p[4] }}"><b>{{ kt | t }}</b><small>{{ kd | t }}</small></p>
+  {%- endfor -%}
+</div>
+{%- endif -%}

@@ -36,7 +36,7 @@
       <div class="cx-g-mais" data-cx-mais hidden>
         {%- if cv -%}<img src="{{ cv.image | default: cp.featured_image | image_url: width: 160 }}" width="56" height="56" alt="" loading="lazy">{%- endif -%}
         <p><b>{{ 'ondao.cx.mais_tit' | t }}</b><span>{{ 'ondao.cx.mais_txt' | t }}</span></p>
-        <div class="cx-g-mais-brinde"><img src="{{ 'ondao-escova.jpg' | asset_img_url: '120x120', crop: 'center' }}" width="44" height="44" alt="" loading="lazy"><span>{{ 'ondao.cx.brinde_html' | t }}</span><em>0,00&nbsp;€</em></div>
+        <div class="cx-g-mais-brinde"><img src="{{ 'ondao-escova-cacheado.jpg' | asset_img_url: '120x120', crop: 'center' }}" width="44" height="44" alt="" loading="lazy"><span>{{ 'ondao.cx.brinde_html' | t }}</span><em>0,00&nbsp;€</em></div>
         <button class="cx-g-mais-btn" type="button" data-cx-mais-btn>{{ 'ondao.cx.juntar' | t }} · {{ cv.price | money_without_currency }}&nbsp;€</button>
       </div>
 
@@ -131,7 +131,7 @@ html.cx-trancado{overflow:hidden}
   var VAR = +g.dataset.variante, GRATIS = +g.dataset.gratis, PORTES = g.dataset.portes;
   var TX = {"dias": {{ 'ondao.cxjs.dias' | t | json }},"amanha": {{ 'ondao.cxjs.amanha' | t | json }},"faltam": {{ 'ondao.cxjs.faltam' | t | json }},"tem_gratis": {{ 'ondao.cxjs.tem_gratis' | t | json }},"nota_portes": {{ 'ondao.cxjs.nota_portes' | t | json }},"nota_gratis": {{ 'ondao.cxjs.nota_gratis' | t | json }},"cada": {{ 'ondao.cxjs.cada' | t | json }},"tirar": {{ 'ondao.cxjs.tirar' | t | json }},"juntar_um": {{ 'ondao.cxjs.juntar_um' | t | json }},"qtd": {{ 'ondao.cxjs.qtd' | t | json }},"remover": {{ 'ondao.cxjs.remover' | t | json }},"escova": {{ 'ondao.cxjs.escova' | t | json }},"escova_sub": {{ 'ondao.cxjs.escova_sub' | t | json }},"oferta": {{ 'ondao.cxjs.oferta' | t | json }},"carrinho": {{ 'ondao.cxjs.carrinho' | t | json }},"artigo": {{ 'ondao.cxjs.artigo' | t | json }},"artigos": {{ 'ondao.cxjs.artigos' | t | json }},"envio_hoje": {{ 'ondao.cxjs.envio_hoje' | t | json }},"envio_dia": {{ 'ondao.cxjs.envio_dia' | t | json }},"entrega_checkout": {{ 'ondao.cxjs.entrega_checkout' | t | json }}};
   var PAIS = {{ localization.country.iso_code | default: 'PT' | json }};
-  var ESCOVA = {{ 'ondao-escova.jpg' | asset_img_url: '160x160', crop: 'center' | json }};
+  var ESCOVA = {{ 'ondao-escova-cacheado.jpg' | asset_img_url: '160x160', crop: 'center' | json }};
   var $ = function(s){ return g.querySelector(s); };
   var euros = function(c){ return (c/100).toFixed(2).replace(".", ",") + " €"; };
   var raiz = (window.Shopify && Shopify.routes && Shopify.routes.root) || "/";

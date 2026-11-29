@@ -1,0 +1,8 @@
+{%- comment -%} Pílulas de benefícios sobre a foto da textura. x,y em %, lado esq|dir {%- endcomment -%}
+<div class="lj-pils" aria-hidden="false">
+  {%- assign ps = '6:40:esq:leve|94:60:dir:seco|6:84:esq:crosta|94:86:dir:silicones' | split: '|' -%}
+  {%- for p in ps -%}{%- assign q = p | split: ':' -%}
+  {%- assign kt = 'ondao.loja.pil_' | append: q[3] | append: '_t' -%}{%- assign kd = 'ondao.loja.pil_' | append: q[3] | append: '_d' -%}
+  <p class="lj-pil lj-pil-{{ q[2] }}" style="--x:{{ q[0] }}%;--y:{{ q[1] }}%"><b>{{ kt | t }}</b><small>{{ kd | t }}</small></p>
+  {%- endfor -%}
+</div>

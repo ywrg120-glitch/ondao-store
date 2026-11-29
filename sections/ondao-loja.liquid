@@ -48,26 +48,6 @@
 
 <div class="lj">
 
-  <!-- HERO -->
-  <section class="lj-hero">
-    <picture>
-      <source media="(min-width: 900px), (orientation: landscape) and (min-width: 600px)" srcset="{{ 'ondao-01-topo-computador.jpg' | asset_url }}" width="1920" height="1080">
-      <img class="lj-hero-foto" src="{{ 'ondao-01-topo-telemovel.jpg' | asset_url }}" width="1080" height="1350" alt="{{ 'ondao.loja.alt.hero' | t }}" fetchpriority="high">
-    </picture>
-    {%- if settings.ondao_video_topo -%}
-    <video class="lj-hero-foto lj-video" id="lj-video-topo" muted loop playsinline preload="none" aria-hidden="true"
-      data-telemovel="{{ 'ondao-01-topo-telemovel.mp4' | asset_url }}" data-computador="{{ 'ondao-01-topo-computador.mp4' | asset_url }}"></video>
-    {%- endif -%}
-    <div class="lj-hero-txt">
-      {%- if e_produto -%}<p class="lj-h1">{%- else -%}<h1 class="lj-h1">{%- endif -%}{{ 'ondao.loja.hero_html' | t }}{%- if e_produto -%}</p>{%- else -%}</h1>{%- endif %}
-      <p>{{ 'ondao.loja.hero_sub' | t }}</p>
-      <a class="lj-btn lj-btn-claro" href="{{ link }}" data-lj-cta{% if a_venda %} data-carrinho-add{% endif %}>{{ txt_cta }}</a>
-      {%- if a_venda -%}<p class="lj-hero-preco">{{ preco }} · <span data-prazo-hero>{{ 'ondao.loja.hero_prazo' | t }}</span></p>{%- endif -%}
-    </div>
-  </section>
-
-  <!-- FAIXA -->
-  <div class="lj-faixa"><p>{{ 'ondao.loja.faixa_html' | t }}</p></div>
 
   <!-- PRODUTO -->
   <section class="lj-produto" id="produto">
@@ -75,10 +55,15 @@
       <div class="lj-galeria">
         <div class="lj-slides" id="lj-slides" tabindex="0" aria-label="{{ 'ondao.loja.fotos' | t }}">
           <div class="lj-slide"><img src="{{ 'ondao-02-galeria-1.jpg' | asset_img_url: '1080x' }}" srcset="{{ 'ondao-02-galeria-1.jpg' | asset_img_url: '540x' }} 540w, {{ 'ondao-02-galeria-1.jpg' | asset_img_url: '810x' }} 810w, {{ 'ondao-02-galeria-1.jpg' | asset_img_url: '1080x' }} 1080w" sizes="(min-width: 900px) 580px, 100vw" width="1080" height="1350" alt="{{ 'ondao.loja.alt.g1' | t }}"></div>
-          <div class="lj-slide"><img src="{{ 'ondao-02-galeria-2.jpg' | asset_img_url: '1080x' }}" srcset="{{ 'ondao-02-galeria-2.jpg' | asset_img_url: '540x' }} 540w, {{ 'ondao-02-galeria-2.jpg' | asset_img_url: '810x' }} 810w, {{ 'ondao-02-galeria-2.jpg' | asset_img_url: '1080x' }} 1080w" sizes="(min-width: 900px) 580px, 100vw" width="1080" height="1350" alt="{{ 'ondao.loja.alt.g2' | t }}" loading="lazy"></div>
-          <div class="lj-slide"><img src="{{ 'ondao-02-galeria-3.jpg' | asset_img_url: '1080x' }}" srcset="{{ 'ondao-02-galeria-3.jpg' | asset_img_url: '540x' }} 540w, {{ 'ondao-02-galeria-3.jpg' | asset_img_url: '810x' }} 810w, {{ 'ondao-02-galeria-3.jpg' | asset_img_url: '1080x' }} 1080w" sizes="(min-width: 900px) 580px, 100vw" width="1080" height="1350" alt="{{ 'ondao.loja.alt.g3' | t }}" loading="lazy"></div>
-          <div class="lj-slide"><img src="{{ 'ondao-02-galeria-4.jpg' | asset_img_url: '1080x' }}" srcset="{{ 'ondao-02-galeria-4.jpg' | asset_img_url: '540x' }} 540w, {{ 'ondao-02-galeria-4.jpg' | asset_img_url: '810x' }} 810w, {{ 'ondao-02-galeria-4.jpg' | asset_img_url: '1080x' }} 1080w" sizes="(min-width: 900px) 580px, 100vw" width="1080" height="1350" alt="{{ 'ondao.loja.alt.g4' | t }}" loading="lazy"></div>
-          <div class="lj-slide"><img src="{{ 'ondao-02-galeria-5.jpg' | asset_img_url: '1080x' }}" srcset="{{ 'ondao-02-galeria-5.jpg' | asset_img_url: '540x' }} 540w, {{ 'ondao-02-galeria-5.jpg' | asset_img_url: '810x' }} 810w, {{ 'ondao-02-galeria-5.jpg' | asset_img_url: '1080x' }} 1080w" sizes="(min-width: 900px) 580px, 100vw" width="1080" height="1350" alt="{{ 'ondao.loja.alt.g5' | t }}" loading="lazy"></div>
+          <div class="lj-slide"><img src="{{ 'ondao-02-galeria-2.jpg' | asset_img_url: '1080x' }}" srcset="{{ 'ondao-02-galeria-2.jpg' | asset_img_url: '540x' }} 540w, {{ 'ondao-02-galeria-2.jpg' | asset_img_url: '810x' }} 810w, {{ 'ondao-02-galeria-2.jpg' | asset_img_url: '1080x' }} 1080w" sizes="(min-width: 900px) 580px, 100vw" width="1080" height="1350" alt="{{ 'ondao.loja.alt.g2' | t }}" loading="lazy">{%- render 'ondao-notas', n: 2 -%}</div>
+          {%- render 'ondao-slide-cartao', tipo: 'formula' -%}
+          <div class="lj-slide"><img src="{{ 'ondao-02-galeria-3.jpg' | asset_img_url: '1080x' }}" srcset="{{ 'ondao-02-galeria-3.jpg' | asset_img_url: '540x' }} 540w, {{ 'ondao-02-galeria-3.jpg' | asset_img_url: '810x' }} 810w, {{ 'ondao-02-galeria-3.jpg' | asset_img_url: '1080x' }} 1080w" sizes="(min-width: 900px) 580px, 100vw" width="1080" height="1350" alt="{{ 'ondao.loja.alt.g3' | t }}" loading="lazy">{%- render 'ondao-pilulas' -%}</div>
+          {%- render 'ondao-slide-cartao', tipo: 'uso' -%}
+          {%- render 'ondao-slide-cartao', tipo: 'comparacao' -%}
+          <div class="lj-slide"><img src="{{ 'ondao-02-galeria-4.jpg' | asset_img_url: '1080x' }}" srcset="{{ 'ondao-02-galeria-4.jpg' | asset_img_url: '540x' }} 540w, {{ 'ondao-02-galeria-4.jpg' | asset_img_url: '810x' }} 810w, {{ 'ondao-02-galeria-4.jpg' | asset_img_url: '1080x' }} 1080w" sizes="(min-width: 900px) 580px, 100vw" width="1080" height="1350" alt="{{ 'ondao.loja.alt.g4' | t }}" loading="lazy">{%- render 'ondao-notas', n: 4 -%}</div>
+          {%- render 'ondao-slide-cartao', tipo: 'dose' -%}
+          {%- render 'ondao-slide-cartao', tipo: 'ficha' -%}
+          <div class="lj-slide"><img src="{{ 'ondao-02-galeria-5.jpg' | asset_img_url: '1080x' }}" srcset="{{ 'ondao-02-galeria-5.jpg' | asset_img_url: '540x' }} 540w, {{ 'ondao-02-galeria-5.jpg' | asset_img_url: '810x' }} 810w, {{ 'ondao-02-galeria-5.jpg' | asset_img_url: '1080x' }} 1080w" sizes="(min-width: 900px) 580px, 100vw" width="1080" height="1350" alt="{{ 'ondao.loja.alt.g5' | t }}" loading="lazy">{%- render 'ondao-notas', n: 5 -%}</div>
           <div class="lj-slide"><img src="{{ 'ondao-02-galeria-6.jpg' | asset_img_url: '1080x' }}" srcset="{{ 'ondao-02-galeria-6.jpg' | asset_img_url: '540x' }} 540w, {{ 'ondao-02-galeria-6.jpg' | asset_img_url: '810x' }} 810w, {{ 'ondao-02-galeria-6.jpg' | asset_img_url: '1080x' }} 1080w" sizes="(min-width: 900px) 580px, 100vw" width="1080" height="1350" alt="{{ 'ondao.loja.alt.g6' | t }}" loading="lazy"></div>
           {%- if settings.ondao_video_galeria -%}
           <div class="lj-slide"><video class="lj-video" src="{{ 'ondao-02-galeria-video.mp4' | asset_url }}" muted loop playsinline preload="none" poster="{{ 'ondao-02-galeria-video.jpg' | asset_url }}" aria-label="{{ 'ondao.loja.alt.gvideo' | t }}"></video></div>
@@ -89,6 +74,7 @@
 
       <div class="lj-info">
         {%- if e_produto -%}<h1 class="lj-titulo">{%- else -%}<h2 class="lj-titulo">{%- endif -%}{{ 'ondao.geral.produto' | t }}{%- if e_produto -%}</h1>{%- else -%}</h2>{%- endif %}
+        <p class="lj-subtit">{{ 'ondao.loja.faixa_html' | t }}</p>
         <p class="lj-preco"><b>{{ preco }}</b><span>200 ml · {% if v %}{{ v.price | times: 0.5 | money_without_currency }} €{% else %}10,00 €{% endif %}/100 ml</span></p>
         {%- if a_venda -%}
         <div class="lj-prazo" data-pais="{{ localization.country.iso_code | default: 'PT' }}" data-modo="encomenda" data-corte="17" data-dias="{{ dias }}">
@@ -119,7 +105,7 @@
           </label>
           <label class="lj-opcao">
             <input type="radio" name="lj-qtd" value="2">
-            <span class="lj-opcao-txt"><b>{{ 'ondao.loja.dois_tubos' | t }}</b><span>{% if dois_gratis %}{{ 'ondao.loja.portes_gratis' | t }}{% else %}{{ 'ondao.loja.por_tubo' | t: preco: preco }}{% endif %}</span><span class="lj-bf"><button type="button" class="lj-bf-ver" data-escova aria-label="{{ 'ondao.loja.escova_ver' | t }}"><img src="{{ 'ondao-escova.jpg' | asset_img_url: '160x160', crop: 'center' }}" width="56" height="56" alt="" loading="lazy"><i aria-hidden="true">+</i></button><span>{{ 'ondao.loja.escova_oferta' | t }}<small>{{ 'ondao.loja.escova_toque' | t }}</small></span></span></span>
+            <span class="lj-opcao-txt"><b>{{ 'ondao.loja.dois_tubos' | t }}</b><span>{% if dois_gratis %}{{ 'ondao.loja.portes_gratis' | t }}{% else %}{{ 'ondao.loja.por_tubo' | t: preco: preco }}{% endif %}</span><span class="lj-bf"><button type="button" class="lj-bf-ver" data-escova aria-label="{{ 'ondao.loja.escova_ver' | t }}"><img src="{{ 'ondao-escova-cacheado.jpg' | asset_img_url: '160x160', crop: 'center' }}" width="56" height="56" alt="" loading="lazy"><i aria-hidden="true">+</i></button><span>{{ 'ondao.loja.escova_oferta' | t }}<small>{{ 'ondao.loja.escova_toque' | t }}</small></span></span></span>
             <span class="lj-opcao-preco"><b>{{ preco2 }}</b></span>
             <em class="lj-tag">{{ 'ondao.loja.escova_tag' | t }}</em>
           </label>
@@ -138,6 +124,24 @@
             {{ form | payment_button }}
           {%- endform -%}
         </div>
+        <!-- MODO DE USO (círculos tipo stories) -->
+        <div class="lj-uso" data-uso>
+          <p class="lj-uso-tit">{{ 'ondao.loja.modo' | t }}</p>
+          <div class="lj-uso-circ" role="tablist" aria-label="{{ 'ondao.loja.modo' | t }}">
+            {%- for i in (1..3) -%}
+            {%- assign kt = 'ondao.loja.p' | append: i | append: 't' -%}
+            <button type="button" role="tab" id="lj-uso-tab-{{ i }}" aria-controls="lj-uso-p-{{ i }}" aria-selected="{% if i == 1 %}true{% else %}false{% endif %}" data-uso-i="{{ i }}">
+              <span class="lj-uso-anel"><img src="{{ 'ondao-04-passo-' | append: i | append: '.jpg' | asset_img_url: '200x' }}" width="64" height="64" alt="" loading="lazy"><i>{{ i }}</i></span>
+              <small>{{ kt | t }}</small>
+            </button>
+            {%- endfor -%}
+          </div>
+          {%- for i in (1..3) -%}
+          {%- assign kp = 'ondao.loja.p' | append: i -%}
+          <p class="lj-uso-txt" role="tabpanel" id="lj-uso-p-{{ i }}" aria-labelledby="lj-uso-tab-{{ i }}"{% if i != 1 %} hidden{% endif %}>{{ kp | t }}</p>
+          {%- endfor -%}
+          <div class="lj-uso-video"><video class="lj-video" src="{{ 'ondao-04-como-usar.mp4' | asset_url }}" poster="{{ 'ondao-04-como-usar.jpg' | asset_url }}" muted loop playsinline preload="none" aria-label="{{ 'ondao.loja.video_como' | t }}"></video></div>
+        </div>
         <ul class="lj-confianca">
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg><span>{{ 'ondao.loja.conf_portes_html' | t: v: portes_txt, g: gratis }}</span></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v4h4"/></svg><span>{{ 'ondao.loja.conf_dev' | t: d: dev }}</span></li>
@@ -151,6 +155,53 @@
         {%- endif -%}
       </div>
     </div>
+  </section>
+
+  <!-- ANTES E DEPOIS (teste, estilo Wavy) -->
+  <section class="lj-ad" aria-label="{{ 'ondao.loja.ad_aria' | t }}">
+    <div class="lj-ad-in">
+      <div class="lj-ad-texto">
+        <div class="lj-ad-slides"><div class="lj-ad-slide"><span class="lj-ad-rotulo">{{ 'ondao.loja.ad1_t' | t }}</span><p>“{{ 'ondao.loja.ad1' | t }}”</p></div><div class="lj-ad-slide" hidden><span class="lj-ad-rotulo">{{ 'ondao.loja.ad2_t' | t }}</span><p>“{{ 'ondao.loja.ad2' | t }}”</p></div><div class="lj-ad-slide" hidden><span class="lj-ad-rotulo">{{ 'ondao.loja.ad3_t' | t }}</span><p>“{{ 'ondao.loja.ad3' | t }}”</p></div></div>
+        <div class="lj-ad-nav">
+          <button type="button" class="lj-ad-seta" data-ad="-1" aria-label="{{ 'ondao.loja.ad_ant' | t }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg></button>
+          <a class="lj-btn lj-ad-cta" href="#produto">{{ 'ondao.loja.ad_cta' | t }}</a>
+          <button type="button" class="lj-ad-seta" data-ad="1" aria-label="{{ 'ondao.loja.ad_seg' | t }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+        </div>
+        <div class="lj-ad-pontos" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+      </div>
+      <div class="lj-ad-comp" style="--p:50%">
+        <img class="lj-ad-depois" src="{{ 'ondao-10-depois.jpg' | asset_img_url: '900x' }}" srcset="{{ 'ondao-10-depois.jpg' | asset_img_url: '600x' }} 600w, {{ 'ondao-10-depois.jpg' | asset_img_url: '900x' }} 900w" sizes="(min-width: 900px) 470px, 90vw" width="900" height="1125" alt="{{ 'ondao.loja.ad_depois' | t }}" loading="lazy">
+        <img class="lj-ad-antes" src="{{ 'ondao-10-antes.jpg' | asset_img_url: '900x' }}" srcset="{{ 'ondao-10-antes.jpg' | asset_img_url: '600x' }} 600w, {{ 'ondao-10-antes.jpg' | asset_img_url: '900x' }} 900w" sizes="(min-width: 900px) 470px, 90vw" width="900" height="1125" alt="{{ 'ondao.loja.ad_antes' | t }}" loading="lazy">
+        <span class="lj-ad-linha" aria-hidden="true"><b><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M3 12h18"/></svg></b></span>
+        <input class="lj-ad-range" type="range" min="0" max="100" value="50" aria-label="{{ 'ondao.loja.ad_range' | t }}">
+      </div>
+    </div>
+  </section>
+
+  <!-- HERO -->
+  <section class="lj-hero">
+    <picture>
+      <source media="(min-width: 900px), (orientation: landscape) and (min-width: 600px)" srcset="{{ 'ondao-01-topo-computador.jpg' | asset_url }}" width="1920" height="1080">
+      <img class="lj-hero-foto" src="{{ 'ondao-01-topo-telemovel.jpg' | asset_url }}" width="1080" height="1350" alt="{{ 'ondao.loja.alt.hero' | t }}" loading="lazy">
+    </picture>
+    {%- if settings.ondao_video_topo -%}
+    <video class="lj-hero-foto lj-video" id="lj-video-topo" muted loop playsinline preload="none" aria-hidden="true"
+      data-telemovel="{{ 'ondao-01-topo-telemovel.mp4' | asset_url }}" data-computador="{{ 'ondao-01-topo-computador.mp4' | asset_url }}"></video>
+    {%- endif -%}
+    <div class="lj-hero-txt">
+      {%- if e_produto -%}<p class="lj-h1">{%- else -%}<h1 class="lj-h1">{%- endif -%}{{ 'ondao.loja.hero_html' | t }}{%- if e_produto -%}</p>{%- else -%}</h1>{%- endif %}
+      <p>{{ 'ondao.loja.hero_sub' | t }}</p>
+      <a class="lj-btn lj-btn-claro" href="{{ link }}" data-lj-cta{% if a_venda %} data-carrinho-add{% endif %}>{{ txt_cta }}</a>
+      {%- if a_venda -%}<p class="lj-hero-preco">{{ preco }} · <span data-prazo-hero>{{ 'ondao.loja.hero_prazo' | t }}</span></p>{%- endif -%}
+    </div>
+  </section>
+
+  <!-- CITAÇÃO DO FUNDADOR -->
+  <section class="lj-verde">
+    {%- if settings.ondao_foto_fundador -%}<img class="lj-fundador" src="{{ 'ondao-05-fundador.jpg' | asset_img_url: '300x' }}" alt="{{ 'ondao.geral.fundador_alt' | t }}" loading="lazy" width="640" height="640">{%- endif -%}
+        <blockquote>{{ 'ondao.loja.citacao' | t }}</blockquote>
+    <cite>{{ 'ondao.loja.cite' | t }}</cite>
+    <a class="lj-btn lj-btn-escuro" href="{% render 'ondao-r' %}pages/historia">{{ 'ondao.loja.ler_historia' | t }}</a>
   </section>
 
   <!-- ORIGEM + MAPA DE INGREDIENTES -->
@@ -195,53 +246,6 @@
         <p>{{ 'ondao.loja.c2_txt' | t }}</p>
       </article>
     </div>
-  </section>
-
-  {%- if settings.ondao_video_como_usar -%}
-  <!-- ANTES E DEPOIS (teste, estilo Wavy) -->
-  <section class="lj-ad" aria-label="{{ 'ondao.loja.ad_aria' | t }}">
-    <div class="lj-ad-in">
-      <div class="lj-ad-texto">
-        <div class="lj-ad-slides"><div class="lj-ad-slide"><span class="lj-ad-rotulo">{{ 'ondao.loja.ad1_t' | t }}</span><p>“{{ 'ondao.loja.ad1' | t }}”</p></div><div class="lj-ad-slide" hidden><span class="lj-ad-rotulo">{{ 'ondao.loja.ad2_t' | t }}</span><p>“{{ 'ondao.loja.ad2' | t }}”</p></div><div class="lj-ad-slide" hidden><span class="lj-ad-rotulo">{{ 'ondao.loja.ad3_t' | t }}</span><p>“{{ 'ondao.loja.ad3' | t }}”</p></div></div>
-        <div class="lj-ad-nav">
-          <button type="button" class="lj-ad-seta" data-ad="-1" aria-label="{{ 'ondao.loja.ad_ant' | t }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg></button>
-          <a class="lj-btn lj-ad-cta" href="#produto">{{ 'ondao.loja.ad_cta' | t }}</a>
-          <button type="button" class="lj-ad-seta" data-ad="1" aria-label="{{ 'ondao.loja.ad_seg' | t }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
-        </div>
-        <div class="lj-ad-pontos" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
-      </div>
-      <div class="lj-ad-comp" style="--p:50%">
-        <img class="lj-ad-depois" src="{{ 'ondao-10-depois.jpg' | asset_img_url: '900x' }}" srcset="{{ 'ondao-10-depois.jpg' | asset_img_url: '600x' }} 600w, {{ 'ondao-10-depois.jpg' | asset_img_url: '900x' }} 900w" sizes="(min-width: 900px) 470px, 90vw" width="900" height="1125" alt="{{ 'ondao.loja.ad_depois' | t }}" loading="lazy">
-        <img class="lj-ad-antes" src="{{ 'ondao-10-antes.jpg' | asset_img_url: '900x' }}" srcset="{{ 'ondao-10-antes.jpg' | asset_img_url: '600x' }} 600w, {{ 'ondao-10-antes.jpg' | asset_img_url: '900x' }} 900w" sizes="(min-width: 900px) 470px, 90vw" width="900" height="1125" alt="{{ 'ondao.loja.ad_antes' | t }}" loading="lazy">
-        <span class="lj-ad-linha" aria-hidden="true"><b><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M3 12h18"/></svg></b></span>
-        <input class="lj-ad-range" type="range" min="0" max="100" value="50" aria-label="{{ 'ondao.loja.ad_range' | t }}">
-      </div>
-    </div>
-  </section>
-
-  <!-- COMO USAR -->
-  <section class="lj-secao lj-como">
-    <div class="lj-wrap lj-como-grid">
-      <div class="lj-como-video"><video class="lj-video" src="{{ 'ondao-04-como-usar.mp4' | asset_url }}" poster="{{ 'ondao-04-como-usar.jpg' | asset_url }}" muted loop playsinline preload="none" aria-label="{{ 'ondao.loja.video_como' | t }}"></video></div>
-      <div>
-        <h2 class="lj-h2">{{ 'ondao.loja.modo' | t }}</h2>
-        <ol class="lj-passos">
-          <li><img src="{{ 'ondao-04-passo-1.jpg' | asset_img_url: '240x' }}" width="72" height="90" alt="" loading="lazy"><b>{{ 'ondao.loja.p1t' | t }}</b><span>{{ 'ondao.loja.p1' | t }}</span></li>
-          <li><img src="{{ 'ondao-04-passo-2.jpg' | asset_img_url: '240x' }}" width="72" height="90" alt="" loading="lazy"><b>{{ 'ondao.loja.p2t' | t }}</b><span>{{ 'ondao.loja.p2' | t }}</span></li>
-          <li><img src="{{ 'ondao-04-passo-3.jpg' | asset_img_url: '240x' }}" width="72" height="90" alt="" loading="lazy"><b>{{ 'ondao.loja.p3t' | t }}</b><span>{{ 'ondao.loja.p3' | t }}</span></li>
-        </ol>
-        <a class="lj-btn lj-btn-escuro" href="{{ link }}" data-lj-cta{% if a_venda %} data-carrinho-add{% endif %}>{{ txt_cta }}</a>
-      </div>
-    </div>
-  </section>
-  {%- endif -%}
-
-  <!-- CITAÇÃO DO FUNDADOR -->
-  <section class="lj-verde">
-    {%- if settings.ondao_foto_fundador -%}<img class="lj-fundador" src="{{ 'ondao-05-fundador.jpg' | asset_img_url: '300x' }}" alt="{{ 'ondao.geral.fundador_alt' | t }}" loading="lazy" width="640" height="640">{%- endif -%}
-        <blockquote>{{ 'ondao.loja.citacao' | t }}</blockquote>
-    <cite>{{ 'ondao.loja.cite' | t }}</cite>
-    <a class="lj-btn lj-btn-escuro" href="{% render 'ondao-r' %}pages/historia">{{ 'ondao.loja.ler_historia' | t }}</a>
   </section>
 
   <!-- FAQ -->
@@ -297,7 +301,7 @@
 
 
   <dialog class="lj-escova-dlg" id="lj-escova-dlg" aria-label="{{ 'ondao.cxjs.escova' | t }}">
-    <img src="{{ 'ondao-escova-grande.jpg' | asset_url }}" width="1200" height="1200" alt="{{ 'ondao.loja.alt.escova' | t }}" loading="lazy">
+    <img src="{{ 'ondao-escova-cacheado-grande.jpg' | asset_url }}" width="1200" height="1200" alt="{{ 'ondao.loja.alt.escova' | t }}" loading="lazy">
     <p>{{ 'ondao.loja.escova_dlg' | t }}</p>
     <form method="dialog"><button class="lj-escova-fechar" aria-label="{{ 'ondao.geral.fechar' | t }}">×</button></form>
   </dialog>
@@ -448,6 +452,42 @@
   var auto = function(){ clearInterval(t); t = setInterval(function(){ ir(i + 1); }, 6000); };
   sec.querySelectorAll("[data-ad]").forEach(function(b){ b.addEventListener("click", function(){ ir(i + +b.dataset.ad); auto(); }); });
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) auto();
+})();
+</script>
+<script>
+(function(){
+  var NS = "http://www.w3.org/2000/svg";
+  var desenhar = function(box){
+    var r = box.getBoundingClientRect(); if (!r.width) return;
+    var svg = box.querySelector(".lj-notas-linhas");
+    svg.setAttribute("viewBox", "0 0 " + r.width + " " + r.height);
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    box.querySelectorAll(".lj-anot").forEach(function(n){
+      var t = n.querySelector("b").getBoundingClientRect();
+      var dir = n.classList.contains("lj-anot-dir");
+      var x1 = (dir ? t.left - 8 : t.right + 8) - r.left, y1 = t.top + t.height / 2 - r.top;
+      var x2 = r.width * n.dataset.tx / 100, y2 = r.height * n.dataset.ty / 100;
+      var l = document.createElementNS(NS, "line");
+      l.setAttribute("x1", x1); l.setAttribute("y1", y1); l.setAttribute("x2", x2); l.setAttribute("y2", y2);
+      var c = document.createElementNS(NS, "circle");
+      c.setAttribute("cx", x2); c.setAttribute("cy", y2); c.setAttribute("r", 2.5);
+      svg.appendChild(l); svg.appendChild(c);
+    });
+  };
+  var caixas = document.querySelectorAll(".lj-notas");
+  var tudo = function(){ caixas.forEach(desenhar); };
+  if ("ResizeObserver" in window) { var ro = new ResizeObserver(function(es){ es.forEach(function(e){ desenhar(e.target); }); }); caixas.forEach(function(b){ ro.observe(b); }); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(tudo);
+  tudo();
+})();
+</script>
+<script>
+(function(){
+  var u = document.querySelector("[data-uso]"); if (!u) return;
+  var tabs = u.querySelectorAll("[data-uso-i]");
+  tabs.forEach(function(b){ b.addEventListener("click", function(){
+    tabs.forEach(function(t){ var on = t === b; t.setAttribute("aria-selected", on ? "true" : "false"); document.getElementById(t.getAttribute("aria-controls")).hidden = !on; });
+  }); });
 })();
 </script>
 {%- if e_produto and p != blank -%}

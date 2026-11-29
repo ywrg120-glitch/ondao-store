@@ -1,0 +1,83 @@
+{%- comment -%} Slides desenhados da galeria do produto. Uso: render 'ondao-slide-cartao', tipo: 'formula' | 'comparacao' | 'ficha' {%- endcomment -%}
+{%- case tipo -%}
+{%- when 'formula' -%}
+<div class="lj-slide lj-gc lj-gc-formula"><div class="lj-gc-in">
+  <img class="lj-gc-foto" src="{{ 'galeria-tubo-ingredientes.jpg' | asset_img_url: '700x' }}" width="700" height="875" alt="" loading="lazy">
+  <div class="lj-gc-corpo">
+    <p class="lj-gc-tit">{{ 'ondao.loja.c_form_t' | t }}</p>
+    <p class="lj-gc-sub">{{ 'ondao.loja.c_form_s' | t }}</p>
+    <ul class="lj-gc-ings">
+      {%- assign ings = 'cacay,sacha_inchi,ungurahui,quinoa,poliglutamico' | split: ',' -%}
+      {%- for i in ings -%}
+      {%- assign kn = 'ondao.loja.ing_' | append: i | append: '_nome' -%}{%- assign kf = 'ondao.loja.c_form_' | append: i -%}
+      <li><img src="{{ 'ing-' | append: i | replace: '_', '-' | append: '-still.jpg' | asset_img_url: '120x120', crop: 'center' }}" width="60" height="60" alt="" loading="lazy"><span><b>{{ kn | t }}</b><small>{{ kf | t }}</small></span></li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+</div>
+{%- when 'comparacao' -%}
+<div class="lj-slide lj-gc lj-gc-comp"><div class="lj-gc-in">
+  <p class="lj-gc-tit">{{ 'ondao.loja.faixa_html' | t }}</p>
+  <div class="lj-comp-cols">
+    <div class="lj-comp-antes">
+      <p class="lj-comp-rot">{{ 'ondao.loja.c_comp_antes' | t }}</p>
+      <ul>
+        <li>{{ 'ondao.loja.c_comp_gel' | t }}</li>
+        <li>{{ 'ondao.loja.c_comp_mousse' | t }}</li>
+        <li>{{ 'ondao.loja.c_comp_oleo' | t }}</li>
+        <li>{{ 'ondao.loja.c_comp_creme' | t }}</li>
+      </ul>
+    </div>
+    <div class="lj-comp-ondao">
+      <p class="lj-comp-rot">ondão</p>
+      <img src="{{ 'ondao-02-galeria-1.jpg' | asset_img_url: '500x' }}" width="500" height="625" alt="" loading="lazy">
+      <p class="lj-comp-um">{{ 'ondao.loja.c_comp_um' | t }}</p>
+    </div>
+  </div>
+  <p class="lj-gc-rodape">{{ 'ondao.loja.c_comp_rodape' | t }}</p>
+</div>
+</div>
+{%- when 'ficha' -%}
+<div class="lj-slide lj-gc lj-gc-ficha"><div class="lj-gc-in">
+  <p class="lj-gc-tit">{{ 'ondao.loja.c_ficha_t' | t }}</p>
+  <p class="lj-gc-sub">{{ 'ondao.geral.produto' | t }}</p>
+  <dl class="lj-ficha">
+    {%- for i in (1..7) -%}
+    {%- assign kk = 'ondao.loja.c_ficha_k' | append: i -%}{%- assign kv = 'ondao.loja.c_ficha_v' | append: i -%}
+    <div><dt>{{ kk | t }}</dt><dd>{{ kv | t }}</dd></div>
+    {%- endfor -%}
+  </dl>
+</div>
+</div>
+{%- when 'uso' -%}
+<div class="lj-slide lj-gc lj-gc-uso"><div class="lj-gc-in">
+  <p class="lj-gc-tit">{{ 'ondao.loja.c_uso_t' | t }}</p>
+  <ol class="lj-gc-passos">
+    {%- for i in (1..3) -%}
+    {%- assign kt = 'ondao.loja.p' | append: i | append: 't' -%}{%- assign kp = 'ondao.loja.p' | append: i -%}
+    <li><img src="{{ 'ondao-04-passo-' | append: i | append: '.jpg' | asset_img_url: '300x' }}" width="300" height="375" alt="" loading="lazy"><span><b><i>{{ i }}</i>{{ kt | t }}</b><small>{{ kp | t }}</small></span></li>
+    {%- endfor -%}
+  </ol>
+  <p class="lj-gc-quando">{{ 'ondao.loja.c_uso_quando_html' | t }}</p>
+</div>
+</div>
+{%- when 'dose' -%}
+<div class="lj-slide lj-gc lj-gc-dose"><div class="lj-gc-in">
+  <p class="lj-gc-tit">{{ 'ondao.loja.c_dose_t' | t }}</p>
+  <p class="lj-gc-sub">{{ 'ondao.loja.retratos_sub' | t }}</p>
+  {%- assign nomes = 'ondao.loja.retratos_nomes' | t | split: '|' -%}
+  {%- assign tipos = 'ondao.loja.c_dose_tipos' | t | split: '|' -%}
+  {%- assign qts = 'ondao.loja.c_dose_qts' | t | split: '|' -%}
+  <div class="lj-gc-doses">
+    {%- for i in (1..3) -%}{%- assign k = forloop.index0 -%}
+    <figure>
+      <img src="{{ 'ondao-07-retrato-' | append: i | append: '.jpg' | asset_img_url: '300x' }}" width="300" height="400" alt="" loading="lazy">
+      <figcaption><b>{{ nomes[k] }}</b><small>{{ tipos[k] }}</small><span class="lj-gc-gotas" data-n="{{ i }}"><i></i><i></i><i></i></span><em>{{ qts[k] }}</em></figcaption>
+    </figure>
+    {%- endfor -%}
+  </div>
+  <p class="lj-gc-rodape">{{ 'ondao.loja.c_dose_regra' | t }}</p>
+</div>
+</div>
+{%- endcase -%}
