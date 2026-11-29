@@ -68,7 +68,7 @@
                 <li>{{ 'ondao.cx.dev_entrega' | t }}</li>
                 <li>{{ 'ondao.cx.seguro' | t }}</li>
               </ul>
-              {%- if shop.enabled_payment_types.size > 0 -%}<div class="cx-pag" aria-label="{{ 'ondao.geral.metodos' | t }}">{%- for tipo in shop.enabled_payment_types -%}{{ tipo | payment_type_svg_tag: class: 'cx-pag-i' }}{%- endfor -%}</div>{%- endif -%}
+              {%- if shop.enabled_payment_types.size > 0 -%}<div class="cx-pag" aria-label="{{ 'ondao.geral.metodos' | t }}">{%- render 'ondao-pagamentos', cls: 'cx-pag-i' -%}</div>{%- endif -%}
             </aside>
           </div>
         {%- else -%}

@@ -59,7 +59,7 @@
         <li>{{ 'ondao.cx.sem_sub' | t }}</li>
       </ul>
       {%- if shop.enabled_payment_types.size > 0 -%}
-      <div class="cx-g-pag" aria-label="{{ 'ondao.geral.metodos' | t }}">{%- for tipo in shop.enabled_payment_types -%}{{ tipo | payment_type_svg_tag: class: 'cx-g-pag-i' }}{%- endfor -%}</div>
+      <div class="cx-g-pag" aria-label="{{ 'ondao.geral.metodos' | t }}">{%- render 'ondao-pagamentos', cls: 'cx-g-pag-i' -%}</div>
       {%- endif -%}
     </footer>
   </aside>
