@@ -381,5 +381,15 @@
    0.5,
    0.5
   ]
+ },
+ "12-escova-v2": {
+  "tipo": "imagem",
+  "ficheiro": "ondao-escova-v2-grande.jpg",
+  "largura": 1200,
+  "altura": 900,
+  "foco": [
+   0.5,
+   0.5
+  ]
  }
 }
