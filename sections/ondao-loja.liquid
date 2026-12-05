@@ -64,7 +64,6 @@
           {%- render 'ondao-slide-cartao', tipo: 'dose' -%}
           {%- render 'ondao-slide-cartao', tipo: 'ficha' -%}
           <div class="lj-slide"><img src="{{ 'ondao-02-galeria-5.jpg' | asset_img_url: '1080x' }}" srcset="{{ 'ondao-02-galeria-5.jpg' | asset_img_url: '540x' }} 540w, {{ 'ondao-02-galeria-5.jpg' | asset_img_url: '810x' }} 810w, {{ 'ondao-02-galeria-5.jpg' | asset_img_url: '1080x' }} 1080w" sizes="(min-width: 900px) 580px, 100vw" width="1080" height="1350" alt="{{ 'ondao.loja.alt.g5' | t }}" loading="lazy">{%- render 'ondao-notas', n: 5 -%}</div>
-          <div class="lj-slide"><img src="{{ 'ondao-02-galeria-6.jpg' | asset_img_url: '1080x' }}" srcset="{{ 'ondao-02-galeria-6.jpg' | asset_img_url: '540x' }} 540w, {{ 'ondao-02-galeria-6.jpg' | asset_img_url: '810x' }} 810w, {{ 'ondao-02-galeria-6.jpg' | asset_img_url: '1080x' }} 1080w" sizes="(min-width: 900px) 580px, 100vw" width="1080" height="1350" alt="{{ 'ondao.loja.alt.g6' | t }}" loading="lazy"></div>
           {%- if settings.ondao_video_galeria -%}
           <div class="lj-slide"><video class="lj-video" src="{{ 'ondao-02-galeria-video.mp4' | asset_url }}" muted loop playsinline preload="none" poster="{{ 'ondao-02-galeria-video.jpg' | asset_url }}" aria-label="{{ 'ondao.loja.alt.gvideo' | t }}"></video></div>
           {%- endif -%}
